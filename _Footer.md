@@ -1,1 +1,1 @@
-[[images/chart2.png]]
+satnogs-meteo
