@@ -10,6 +10,13 @@ The meteo station can be deployed either standalone (direct communication with a
  * a cup of coffee! 
  * (for an Arduino Setup): an Arduino Board (prefferably Arduino UNO or Arduino Pro Micro)
 
+_Optional_
+
+ * Access to a 3D printer (to print the enclosure)
+ * Solder (and soldering skills) to build a more robust structure
+
+***
+
 # Method 1 (Direct communication between sensors and RaspberryPi)
 
 ## Wiring the sensors on Raspberry Pi
@@ -35,11 +42,10 @@ where `user` is the name of your user and `pi-hostname` is the hostname of your 
  * Install dependencies with the help of the `Makefile` via `sudo make install_dependencies`
  * Install the project (if you wish) with `sudo make install`
  * Build the module via `python setup.py install`
- * Run `bokeh-server` and then `satnogs-meteo` (or `satnogs-meteo --daemonized` to run as daemon). The python executable is symlinked to `/usr/bin/satnogs-meteo`. Alternatively you can run from 
+ * Run `bokeh-server --ip your-ip` and then `satnogs-meteo` (or `satnogs-meteo --daemonized` to run as daemon). The python executable is symlinked to `/usr/bin/satnogs-meteo`. Alternatively you can run from 
 ```
 python /path-to-satnogs-meteo/server.py
 ```
-
 
 ## Method 2 (Sensors > Arduino > PC)
 ### Wiring (for Arduino UNO)
@@ -64,6 +70,26 @@ $ sudo apt-get install arduino
 
 ### Configuration
 See Method 1. (You shall not enable I2C). If you wish direct communication between RxTx (instead of USB) you have to add a Logic Level Converter. 
+Note that when you import the main library and create a `MeteoStation` instance, you must change the mode from predefined `rpi` to `arduino`, viz:
+```
+meteo_station = MeteoStation(mode='arduino')
+```
+
+***
+
+## Final Steps
+
+### 3D Printing the case
+Some designs (remixed from Thingiverse) can be found under the `path-to-repo/designs` directory. So, heat up your 3D printer and get ready to go! 
+
+### Adding a webcam stream via a `motion` server
+Install `motion` and configure a server to run on a specific port (e.g. 8080)
+
+### Final Assembly
+Put the components (sensors, RaspberryPi etc.) in a secure case (a project box and a 3D printed enclosure was used) and set up the final assembly near your SatNOGs groundstation. You are ready to go!
+
+ 
 
 
-More to be added soon! 
+
+
