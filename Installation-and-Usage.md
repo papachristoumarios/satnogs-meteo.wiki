@@ -42,10 +42,20 @@ where `user` is the name of your user and `pi-hostname` is the hostname of your 
  * Install dependencies with the help of the `Makefile` via `sudo make install_dependencies`
  * Install the project (if you wish) with `sudo make install`
  * Build the module via `python setup.py install`
- * Run `bokeh-server --ip your-ip` and then `satnogs-meteo` (or `satnogs-meteo --daemonized` to run as daemon). The python executable is symlinked to `/usr/bin/satnogs-meteo`. Alternatively you can run from 
+ * Run via
 ```
-python /path-to-satnogs-meteo/server.py
+python /path-to-satnogs-meteo/server.py 
 ```
+
+Add `--daemonized`, and `--arduino` command line args for running as daemon /arduino setup 
+
+### Examples
+
+1. `./server.py #runs on RPi (without Arduino)` 
+2. `./server.py --daemonized #runs as daemon`
+3. `./server.py --arduino #uses arduino to gather sensor data`
+
+
 
 ## Method 2 (Sensors > Arduino > PC)
 ### Wiring (for Arduino UNO)
